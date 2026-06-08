@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LPU WiFi Auto Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fa-solid fa-wifi"></i>
+                </div>
+                <div>
+                    <h1>LPU WiFi</h1>
+                    <p>Auto Login System</p>
+                </div>
+            </div>
+            <div class="status-badge">
+                Active
+            </div>
+        </div>
+        <!-- Connection Status -->
+        <div class="card">
+            <div class="card-top">
+                <div>
+                    <h2>Connection Status</h2>
+                    <p id="statusText">Checking...</p>
+                </div>
+                <div class="status-icon">
+                    <i class="fa-solid fa-shield"></i>
+                </div>
+            </div>
+        </div>
+        <!-- Credentials -->
+        <div class="card">
+            <div class="section-title">
+                Credentials
+            </div>
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username" />
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password" />
+            </div>
+        </div>
+        <!-- Auto Login Toggle -->
+        <div class="card toggle-card">
+            <div>
+                <h3>Auto Login</h3>
+                <p>Reconnect automatically</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="enabled">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <!-- Save Button -->
+        <button id="saveBtn">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Save Settings
+        </button>
+        <!-- Footer -->
+        <div class="footer">
+            Made with ❤️ for LPU Students
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
