@@ -5,87 +5,68 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LPU WiFi Auto Login</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <div class="header-left">
-                <div class="logo">
-                    <!-- Inline WiFi SVG to avoid external CDN
-                         Keeps popup self-contained and avoids CSP issues in some browsers -->
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M2 8.53a15 15 0 0 1 20 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M5.27 11.3a10 10 0 0 1 13.46 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M8.53 14.07a5 5 0 0 1 6.94 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="12" cy="17" r="1.2" fill="currentColor"/>
-                    </svg>
+    <div class="app-shell">
+        <header class="app-header">
+            <h1>LPU WiFi Auto Login</h1>
+            <p>Select a saved user and keep auto-login enabled.</p>
+        </header>
+
+        <main class="content-grid">
+            <section class="panel accounts-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Saved users</h2>
+                    </div>
                 </div>
+                <div id="accountsContainer" class="accounts-list">
+                    <!-- Accounts will be rendered here by popup.js -->
+                </div>
+                <div class="accounts-footer">
+                    <button id="addAccountBtn" class="ghost-button add-user-compact" type="button">Add user</button>
+                </div>
+                <div id="addUserForm" class="add-form-panel hidden">
+                    <div class="create-form">
+                        <div class="account-field">
+                            <label for="nameInput">Name</label>
+                            <input id="nameInput" type="text" placeholder="Optional: e.g. Ankesh" />
+                        </div>
+                        <div class="account-field">
+                            <label for="usernameInput">Username</label>
+                            <input id="usernameInput" type="text" placeholder="Enter username" />
+                        </div>
+                        <div class="account-field">
+                            <label for="passwordInput">Password</label>
+                            <input id="passwordInput" type="password" placeholder="Enter password" />
+                        </div>
+                        <div class="add-form-actions">
+                            <button id="cancelAddBtn" class="ghost-button cancel-btn" type="button">Cancel</button>
+                            <button id="submitAddBtn" class="primary-button" type="button">Add user</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel toggle-panel">
                 <div>
-                    <h1>LPU WiFi</h1>
-                    <p>Auto Login System</p>
+                    <h2>Auto login</h2>
                 </div>
-            </div>
-            <div class="status-badge">
-                Active
-            </div>
-        </div>
-        <!-- Connection Status -->
-        <div class="card">
-            <div class="card-top">
-                <div>
-                    <h2>Connection Status</h2>
-                    <p id="statusText">Checking...</p>
-                </div>
-                <div class="status-icon">
-                    <!-- Shield SVG -->
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2l7 3v5c0 5-3.8 9.7-7 12-3.2-2.3-7-7-7-12V5l7-3z" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-            </div>
-        </div>
-        <!-- Credentials -->
-        <div class="card">
-            <div class="section-title">
-                Credentials
-            </div>
-            <div class="input-group">
-                <label>Username</label>
-                <input type="text" id="username" placeholder="Enter username" />
-            </div>
-            <div class="input-group">
-                <label>Password</label>
-                <input type="password" id="password" placeholder="Enter password" />
-            </div>
-        </div>
-        <!-- Auto Login Toggle -->
-        <div class="card toggle-card">
-            <div>
-                <h3>Auto Login</h3>
-                <p>Reconnect automatically</p>
-            </div>
-            <label class="switch">
-                <input type="checkbox" id="enabled">
-                <span class="slider"></span>
-            </label>
-        </div>
-        <!-- Save Button -->
-        <button id="saveBtn">
-            <!-- Floppy disk SVG -->
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;margin-right:6px;">
-                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M17 21v-8H7v8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Save Settings
-        </button>
-        <!-- Footer -->
-        <div class="footer">
-            Made with ❤️ for LPU Students
-        </div>
+                <label class="switch switch-large">
+                    <input type="checkbox" id="enabled">
+                    <span class="slider"></span>
+                </label>
+            </section>
+        </main>
+
+        <footer class="footer-bar">
+            <div id="statusText" class="footer-hint">Auto Login Ready</div>
+            <button id="saveBtn" class="primary-button" type="button">
+                Save settings
+            </button>
+        </footer>
     </div>
     <script src="popup.js"></script>
 </body>

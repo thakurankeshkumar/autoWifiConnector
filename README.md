@@ -4,7 +4,13 @@ Small Chrome/Brave extension that automatically fills and submits the LPU WiFi c
 
 ## What it does
 - Injects `content.js` on `http(s)://10.10.0.1/*` to fill `input[name="username"]` and `input[name="password"]`, click the terms checkbox and the `#loginbtn` to log in.
-- Provides a popup (`popup.html`) to save `username`, `password`, and enable/disable auto-login using `chrome.storage.local`.
+- Provides a compact popup (`popup.html`) to manage saved user profiles and toggle auto-login using `chrome.storage.local`.
+
+### Multi-account support
+- You can now store multiple accounts in the popup and choose which account to use via a radio selector.
+- The extension stores an `accounts` array and `selectedId` in `chrome.storage.local`. Older single-key settings (`username`/`password`) are automatically migrated into the new format on first load.
+- Saved profiles show only the display name in the popup. The username and password are still stored locally for auto-login, but they are not shown after saving.
+- When adding a user, `username` and `password` are required. If the name field is empty, the extension uses the last 4 digits of the username as the saved display name.
 
 ## Installation (developer mode)
 1. Open your browser extensions page (Brave: `brave://extensions`, Chrome: `chrome://extensions`).
@@ -14,9 +20,12 @@ Small Chrome/Brave extension that automatically fills and submits the LPU WiFi c
 
 ## Usage
 1. Click the extension toolbar icon to open the popup.
-2. Enter your `Username` and `Password` and toggle `Auto Login` to enable.
-3. Click **Save Settings**.
-4. Visit the captive portal at `http://10.10.0.1/` — the extension will attempt to log you in automatically.
+2. In the **Users** card, click **Add user**.
+3. Enter `Username` and `Password` (required). `Name` is optional.
+4. If `Name` is blank, the extension uses the last 4 digits of the username as the display name.
+5. Click **Add user** in the form. The form hides automatically after adding.
+6. Select the user with the radio button, enable **Auto login**, then click **Save settings**.
+7. Visit the captive portal at `http://10.10.0.1/` or `https://internet.lpu.in/` and the extension will attempt login using the selected profile.
 
 ## Brave popup issue / Fixes
 Brave and some browsers can block external resources or delay loading which may prevent the popup UI from rendering. To address this:

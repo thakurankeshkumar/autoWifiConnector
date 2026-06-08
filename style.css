@@ -2,164 +2,217 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Inter, sans-serif;
+    font-family: "Segoe UI", sans-serif;
+}
+
+:root {
+    --bg: #0b1220;
+    --panel: #111a2e;
+    --panel-border: #21304a;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #22c55e;
+    --danger: #ef4444;
 }
 
 html,
 body {
-    width: 380px;
-    overflow: hidden;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
+    width: 360px;
+    min-height: 480px;
+    background: var(--bg);
+    color: var(--text);
 }
 
 body {
-    padding: 12px;
+    padding: 10px;
+    background:
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.08), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.08), transparent 45%),
+        var(--bg);
 }
 
-.container {
-    backdrop-filter: blur(20px);
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 22px;
-    padding: 14px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
-}
-
-/* HEADER */
-
-.header {
+.app-shell {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-}
-
-.header-left {
-    display: flex;
+    flex-direction: column;
     gap: 10px;
-    align-items: center;
 }
 
-.logo {
-    width: 48px;
-    height: 48px;
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.18);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-}
-
-.header h1 {
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.1;
-}
-
-.header p {
-    font-size: 11px;
-    opacity: 0.8;
-    margin-top: 2px;
-}
-
-.status-badge {
-    background: #4ade80;
-    color: #053b17;
-    padding: 5px 10px;
-    border-radius: 999px;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-/* CARDS */
-
-.card {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 12px;
-}
-
-.card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.card h2 {
-    font-size: 16px;
-}
-
-.card p {
-    font-size: 11px;
-    opacity: 0.8;
-    margin-top: 3px;
-}
-
-.status-icon {
-    width: 42px;
-    height: 42px;
+.app-header,
+.panel,
+.footer-bar {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
     border-radius: 12px;
-    background: #22c55e;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
+    padding: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
 }
 
-/* INPUTS */
-
-.section-title {
-    margin-bottom: 10px;
-    font-weight: 600;
-    font-size: 13px;
-}
-
-.input-group {
-    margin-bottom: 10px;
-}
-
-.input-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-size: 11px;
-    opacity: 0.9;
-}
-
-.input-group input {
-    width: 100%;
-    padding: 11px 12px;
-    border: none;
-    outline: none;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
-    font-size: 13px;
-}
-
-.input-group input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
-}
-
-/* TOGGLE */
-
-.toggle-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.toggle-card h3 {
+.app-header h1 {
     font-size: 15px;
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+}
+
+.app-header p,
+.footer-hint {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.content-grid {
+    display: grid;
+    gap: 10px;
+}
+
+.panel h2 {
+    font-size: 14px;
+}
+
+.panel-heading {
+    margin-bottom: 8px;
+}
+
+.accounts-list {
+    display: grid;
+    gap: 8px;
+}
+
+.account-card {
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.account-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.account-radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.account-radio-label input {
+    accent-color: var(--accent);
+}
+
+.accounts-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.add-form-panel {
+    margin-top: 8px;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.create-form {
+    display: grid;
+    gap: 8px;
+}
+
+.account-field label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.account-field input {
+    width: 100%;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    background: #0b1324;
+    color: var(--text);
+    padding: 8px;
+    font-size: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.account-field input:focus {
+    outline: 1px solid #3b82f6;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.add-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.ghost-button,
+.primary-button,
+.account-remove-btn {
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    background: #18253d;
+    color: var(--text);
+    padding: 8px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.ghost-button:hover,
+.primary-button:hover,
+.account-remove-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+.primary-button {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #052e16;
+    font-weight: 700;
+}
+
+.cancel-btn,
+.account-remove-btn {
+    background: #2a1620;
+    border-color: #5f2838;
+    color: #fecdd3;
+}
+
+.add-user-compact {
+    padding: 6px 10px;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    border: 1px dashed var(--panel-border);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.toggle-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .switch {
     position: relative;
-    width: 52px;
-    height: 28px;
+    display: inline-block;
+    width: 46px;
+    height: 26px;
 }
 
 .switch input {
@@ -168,11 +221,11 @@ body {
 
 .slider {
     position: absolute;
-    cursor: pointer;
     inset: 0;
-    background: #64748b;
     border-radius: 999px;
-    transition: 0.3s;
+    background: #334155;
+    transition: 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .slider::before {
@@ -180,49 +233,24 @@ body {
     position: absolute;
     width: 20px;
     height: 20px;
-    left: 4px;
-    top: 4px;
-    background: white;
+    left: 3px;
+    top: 3px;
     border-radius: 50%;
-    transition: 0.3s;
-}
-
-.switch input:checked+.slider {
-    background: #22c55e;
-}
-
-.switch input:checked+.slider::before {
-    transform: translateX(24px);
-}
-
-/* BUTTON */
-button {
-    width: 100%;
-    border: none;
-    padding: 13px;
-    border-radius: 14px;
     background: white;
-    color: #5b21b6;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+.switch input:checked + .slider {
+    background: var(--accent);
 }
 
-button i {
-    margin-right: 6px;
+.switch input:checked + .slider::before {
+    transform: translateX(20px);
 }
 
-/* FOOTER */
-
-.footer {
-    margin-top: 12px;
-    text-align: center;
-    font-size: 10px;
-    opacity: 0.7;
+.footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
 }
