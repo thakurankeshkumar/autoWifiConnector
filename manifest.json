@@ -11,7 +11,9 @@
   ],
   "host_permissions": [
     "http://10.10.0.1/*",
-    "https://10.10.0.1/*"
+    "https://10.10.0.1/*",
+    "http://internet.lpu.in/*",
+    "https://internet.lpu.in/*"
   ],
   "action": {
     "default_popup": "popup.html"
@@ -20,7 +22,9 @@
     {
       "matches": [
         "http://10.10.0.1/*",
-        "https://10.10.0.1/*"
+        "https://10.10.0.1/*",
+        "http://internet.lpu.in/*",
+        "https://internet.lpu.in/*"
       ],
       "js": [
         "content.js"
